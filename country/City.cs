@@ -3,6 +3,7 @@ using System;
 
 public partial class City
 {
+	private string id = "0";
 	private string name = "Ciudad";
 	private int population = 0;
 	private string location = "";
@@ -12,13 +13,14 @@ public partial class City
 	private double education = 0;
 	public Country Country {get;}
 
-	public City(Country country, string name, int population)
+	public City(string id, Country country, string name, int population)
 	{
+		this.id = id;
 		Country = country;
 		this.name = name;
 		this.population = population;
 	}
-	public City(Country country, string name, int population, double economy, double health)
+	public City(string id, Country country, string name, int population, double economy, double health)
 	{
 		Country = country;
 		this.name = name;
@@ -27,7 +29,7 @@ public partial class City
 		this.health = health;
 	}
 
-	public City(Country country, string name, int population, double economy, double health, double technology, double education)
+	public City(string id, Country country, string name, int population, double economy, double health, double technology, double education)
 	{
 		Country = country;
 		this.name = name;
@@ -37,7 +39,7 @@ public partial class City
 		this.technology = technology;
 		this.education = education;
 	}
-	public City(Country country, string name, string location, double economy)
+	public City(string id, Country country, string name, string location, double economy)
 	{
 		Country = country;
 		this.name = name;
@@ -46,6 +48,11 @@ public partial class City
 	}
 
 
+	public string ID
+	{
+		get { return id; }
+		private set { id = value; }
+	}	
 	public string Name
 	{
 		get { return name; }
@@ -81,4 +88,5 @@ public partial class City
 		get { return education; }
 		private set { education = value; }
 	}	
+
 }

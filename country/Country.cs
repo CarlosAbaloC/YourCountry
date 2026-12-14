@@ -8,12 +8,20 @@ public partial class Country
 
 	public string Name {get;}
 
+	private string id = "";
 	public IReadOnlyList<City> Cities => _cities;
 
-	public Country(string name)
+	public Country(string id, string name)
 	{
+		this.id = id;
 		Name = name;
 	}
+
+	public string ID
+	{
+		get { return id; }
+		private set { id = value; }
+	}	
 
 	//Añade la clase
 	public void AddCity(City city)
@@ -32,6 +40,19 @@ public partial class Country
 		GD.Print("País donde se guarda: " + Name);
 		
 		_cities.Add(city);
+	}
+
+	public void LoadCity(Variant city)
+	{
+		ArgumentNullException.ThrowIfNull(city);
+
+		GD.Print("VAMOS A POR ELLOS");
+		
+
+		GD.Print(city);
+		GD.Print("SALIMOS DEL A POR ELLOS");
+
+		
 	}
 	
 

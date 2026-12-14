@@ -64,13 +64,13 @@ offset_bottom = 461.0
 text = "Ubicacion"
 vertical_alignment = 1
 
-[node name="LECityBudget" type="LineEdit" parent="." unique_id=1851752087]
+[node name="LECityEconomy" type="LineEdit" parent="." unique_id=1851752087]
 offset_left = 120.0
 offset_top = 480.0
 offset_right = 520.0
 offset_bottom = 511.0
 
-[node name="RTLCityBudget" type="RichTextLabel" parent="." unique_id=913274846]
+[node name="RTLCityEconomy" type="RichTextLabel" parent="." unique_id=913274846]
 offset_left = 20.0
 offset_top = 480.0
 offset_right = 100.0

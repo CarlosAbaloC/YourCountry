@@ -2,7 +2,7 @@ using Godot;
 using Microsoft.VisualBasic;
 using System;
 using System.Collections.Generic;
-
+using System.Linq;
 public partial class Game : Node
 {
 
@@ -18,6 +18,7 @@ public partial class Game : Node
 	public GameTime Time {get; } = new();
 	public CommandManager Commands {get; } = new();
 
+	public string idGlobal = "0";
 	public string information = null!;
 	public override void _Ready()
 	{
@@ -40,14 +41,14 @@ public partial class Game : Node
 
 	private static GameState CreateInitialState()
 	{
-		var spain = new Country("España");
-		var france = new Country("Francia");
+		var spain = new Country("ESP","España");
+		var france = new Country("FR","Francia");
 		//var france = new Country("Francia");
 		try
 		{
-			spain.AddCity(new City(spain, "Madrid", 3527924));
-			spain.AddCity(new City(spain, "Barcelona", 1620343));
-			france.AddCity(new City(france, "París", 2140526));
+			spain.AddCity(new City("1", spain, "Madrid", 3527924));
+			spain.AddCity(new City("2", spain, "Barcelona", 1620343));
+			france.AddCity(new City("3", france, "París", 2140526));
 		}
 		catch (ArgumentException ex)
 		{
@@ -149,7 +150,7 @@ public partial class Game : Node
 		return output;
 	}
 
-	public void NewCity(string name, string countryName, string location, int budget)
+	public void NewCity(string name, string countryName, string location, int economy)
 	{
 		foreach (Country country in State.Countries)
 		{
@@ -159,7 +160,10 @@ public partial class Game : Node
 				StringComparison.OrdinalIgnoreCase
 			))
 			{
-				country.AddCity(new City(country, name, location, budget));
+				idGlobal = (int.Parse(idGlobal) + 1).ToString();
+				var id = country.ID + "-" + idGlobal;
+				country.AddCity(new City(id ,country, name, location, economy));
+				GD.Print($"El id global es {idGlobal}");
 				return;
 			}
 		}
@@ -170,14 +174,14 @@ public partial class Game : Node
 	public void SaveParty(string idCountry)
 	{
 
-		State.saveState(idCountry, Time.CurrentDay, State.Country.Cities);
+		State.saveState(idGlobal, idCountry, Time.CurrentDay, State.Country.Cities);
 	}
 	
 	public void LoadParty()
 	{
 		
 		information = State.loadState();
-		
+		string countryName = "España";
 		GD.Print("La informacion sacada del load es: ");
 		GD.Print(information);
 		var parser = new Json();
@@ -193,14 +197,10 @@ public partial class Game : Node
 		Godot.Collections.Dictionary root = jsonData.AsGodotDictionary();
 		Godot.Collections.Array cities = root["cities"].AsGodotArray();
 
-		
-
 		int day = root["day"].AsUInt16();
 		Time.LoadDay(day);
-
 		GD.Print(State.Country.Name);
-		
-		
+
 		foreach (var cityValue in cities)
 		{
 			GD.Print(cityValue);
@@ -209,18 +209,25 @@ public partial class Game : Node
 			GD.Print(city["name"].AsString());
 
 
-			foreach (var nameCity in State.Country.Cities)
-			{
-				var name = nameCity.Name; 
-				GD.Print("Vamos a probar" + nameCity.Name);
-				if(name == city["name"].AsString())
-				{
-					GD.Print($"HA COINCIDIDO {name} CON {nameCity.Name}");
-						
-				}
-			} 
+			string savedName = city["name"].AsString();
 
-			
+			// Busca una ciudad existente con el mismo nombre.
+			var existingCity = State.Country.Cities.FirstOrDefault(
+			currentCity => currentCity.Name == savedName
+			);
+
+			if (existingCity is not null)
+			{
+				GD.Print($"ENTRÓ EN ENCONTRADA: {savedName}");
+			}
+			else
+			{
+				GD.Print($"ENTRÓ EN NO ENCONTRADA: {savedName}");
+				Country selectedCountry = State.Countries.FirstOrDefault(
+					country => country.Name == countryName
+				);
+				selectedCountry.AddCity(new City(idGlobal, selectedCountry, city["name"].AsString(), city["population"].AsInt32()));
+			}
 		}
 
 	}

@@ -18,7 +18,7 @@ public partial class Main : Node
 	private RichTextLabel _citySearchOutput = null!;
 	private LineEdit _cityNameInput = null!;
 	private LineEdit _cityLocationInput = null!;
-	private LineEdit _cityBudgetInput = null!;
+	private LineEdit _cityEconomyInput = null!;
 	private LineEdit _countryNameInput = null!;
 	private Button _createCityButton = null!;
 	private RichTextLabel _countryListOutput = null!;
@@ -38,7 +38,7 @@ public partial class Main : Node
 		_citySearchOutput = GetNode<RichTextLabel>("RichTextLabel2");
 		_cityNameInput = GetNode<LineEdit>("LENameCity");
 		_cityLocationInput = GetNode<LineEdit>("LECityLocation");
-		_cityBudgetInput = GetNode<LineEdit>("LECityBudget");
+		_cityEconomyInput = GetNode<LineEdit>("LECityEconomy");
 		_countryNameInput = GetNode<LineEdit>("LECountry");
 		_createCityButton = GetNode<Button>("BtnCreateCity");
 		_countryListOutput = GetNode<RichTextLabel>("RTLList");
@@ -95,10 +95,10 @@ public partial class Main : Node
 		//_game.NewCity(
 		string cityName = _cityNameInput.Text.Trim();
 		string location = _cityLocationInput.Text.Trim();
-		int budget = int.Parse(_cityBudgetInput.Text.Trim());
+		int economy = int.Parse(_cityEconomyInput.Text.Trim());
 		string countryName = _countryNameInput.Text.Trim();
 
-		_game.NewCity(cityName, countryName, location, budget);
+		_game.NewCity(cityName, countryName, location, economy);
 	}
 
 	public void ListCountries()
@@ -218,8 +218,10 @@ public partial class Main : Node
 		foreach (Variant countryValue in countries)
 		{
 			Godot.Collections.Dictionary country = countryValue.AsGodotDictionary();
+			
+			string countryId = country["id"].AsString();
 			string countryName = country["name_en"].AsString();
-			var selectedCountry = new Country(countryName);
+			var selectedCountry = new Country(countryId, countryName);
 			var expectedCityNames = new List<string>();
 			if(!countryName.Equals(yourCountry, StringComparison.OrdinalIgnoreCase))
 			{
@@ -238,7 +240,7 @@ public partial class Main : Node
 				foreach(Variant cityValue in cities)
 				{
 					Godot.Collections.Dictionary city = cityValue.AsGodotDictionary();
-					
+					string cityId = city["id"].AsString();
 					string cityName = city["name"].AsString();
 					GD.Print($"Cities: {city["name"].AsString()}");
 					cityNames.Add(cityName);
@@ -255,6 +257,7 @@ public partial class Main : Node
 					double education = scores["education"].AsDouble();
 
 					var CityObject = new City (
+						cityId,
 						selectedCountry,
 						cityName,
 						population,
@@ -304,4 +307,3 @@ public partial class Main : Node
 		_game.LoadParty();
 	}
 }
-

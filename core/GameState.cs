@@ -24,7 +24,7 @@ public class GameState
 		_countries.Add(country);
 	}
 
-    public void saveState(string idCountry, int day, IReadOnlyList<City> cities)
+    public void saveState(string id, string idCountry, int day, IReadOnlyList<City> cities)
     {
         
         GD.Print("Guardando estado del juego...", idCountry, "dia: ", day);
@@ -45,7 +45,8 @@ public class GameState
 
         var saveData = new Godot.Collections.Dictionary
         {
-            ["id"] = idCountry,
+            ["idGlobal"] = id,
+            ["idCountry"] = idCountry,
             ["day"] = day,
             ["cities"] = citiesData
         };
